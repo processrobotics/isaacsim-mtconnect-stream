@@ -8,7 +8,7 @@ reloadable = true
 order = 0
 
 [package]
-version = "0.1.0"
+version = "1.1.0"
 category = "simulation"
 title = "MTConnect Stream"
 description = "Streams data from an MTConnect Agent"
@@ -23,7 +23,7 @@ icon = "data/icon.png"
 
 # define the Python module that the extension provides
 [[python.module]]
-name = "isaacsim.mtconnect.stream"
+name = "processrobotics.mtconnect.stream"
 
 # Watch the .ogn files for hot reloading
 [fswatcher.patterns]
@@ -31,5 +31,5 @@ include = ["*.ogn", "*.py"]
 exclude = ["Ogn*Database.py"]
 
 [settings]
-exts."isaacsim.mtconnect.stream".timeout = 5
+exts."processrobotics.mtconnect.stream".timeout = 5
 

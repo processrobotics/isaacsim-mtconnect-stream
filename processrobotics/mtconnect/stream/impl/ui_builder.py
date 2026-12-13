@@ -47,10 +47,12 @@ class UIBuilder:
         self._status_label = None
         self._data_label = None
         self._stream_btn = None
-        
-        # Clear client and extension references to allow garbage collection
-        self._mtconnect_client = None
-        self._extension = None
+
+        # NOTE: Do not clear _mtconnect_client / _extension here. The same
+        # UIBuilder instance is reused every time the window is reopened
+        # (see Extension._on_window), and build_ui() needs both references.
+        # Nulling them caused 'NoneType has no attribute agent_address' on
+        # the second window open.
 
     def build_ui(self):
         """Build the MTConnect streaming UI."""

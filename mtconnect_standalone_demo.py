@@ -170,7 +170,7 @@ def main():
     
     # Register physics callback
     world.add_physics_callback("mtconnect_monitor", monitor.physics_callback)
-    monitor.extension.connect(monitor.AGENT_ADDRESS)
+    monitor.extension.connect(monitor.AGENT_ADDRESS, xpath=f"//DataItems/DataItem[@id='{monitor.DATAITEM_POSITION}']")
     monitor.extension.start_streaming()
     carb.log_info(f"Monitoring position data item '{monitor.DATAITEM_POSITION}' at {monitor.AGENT_ADDRESS}")
     world.reset()

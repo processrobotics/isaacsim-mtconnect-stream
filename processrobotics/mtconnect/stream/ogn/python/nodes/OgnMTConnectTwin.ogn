@@ -1,0 +1,57 @@
+{
+    "MTConnectTwin": {
+        "version": 1,
+        "language": "python",
+        "icon": "icons/icon.svg",
+        "uiName": "MTConnect Twin",
+        "description": [
+            "Drives a device articulation (robot, CNC, etc.) from an MTConnect DataItem.",
+            "Fetches the configured DataItem from the scene-scoped MTConnect stream,",
+            "parses its value as a {joint_name: position} mapping (same logic as the",
+            "parse_mtconnect_enum script node), and applies it to the selected",
+            "articulation using the Isaac Sim ArticulationController framework.",
+            "Replaces the MTConnect Stream Node + Python script node + Articulation",
+            "Controller node combination with a single node."
+        ],
+        "categoryDefinitions": "config/CategoryDefinition.json",
+        "categories": ["extension:Category"],
+        "inputs": {
+            "execIn": {
+                "type": "execution",
+                "uiName": "Exec In",
+                "description": "Triggering this (e.g. from On Playback Tick) drives the articulation for the current frame."
+            },
+            "targetPrim": {
+                "type": "target",
+                "uiName": "Articulation Root",
+                "description": "The device articulation root prim to drive. Use the Select Target button to pick it from the scene, just like the Articulation Controller node.",
+                "metadata": {
+                    "allowMultiInputs": "0"
+                }
+            },
+            "dataItemId": {
+                "type": "token",
+                "uiName": "DataItem ID",
+                "description": "The MTConnect DataItem ID whose value holds the {joint_name: position} mapping. Fetched from the scene-scoped MTConnect stream.",
+                "default": ""
+            }
+        },
+        "outputs": {
+            "execOut": {
+                "type": "execution",
+                "uiName": "Exec Out",
+                "description": "Executes after the articulation has been driven."
+            },
+            "jointNames": {
+                "type": "token[]",
+                "uiName": "Joint Names",
+                "description": "Joint names parsed from the DataItem value (for debugging / chaining)."
+            },
+            "jointPositions": {
+                "type": "double[]",
+                "uiName": "Joint Positions",
+                "description": "Joint positions parsed from the DataItem value (for debugging / chaining)."
+            }
+        }
+    }
+}
